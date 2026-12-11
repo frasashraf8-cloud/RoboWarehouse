@@ -8,13 +8,25 @@ A C++ Data Structures project that simulates a warehouse robot managing PICK and
 
 **Status: Completed**
 
-Implemented the FIFO Task Queue, including:
+Implemented the FIFO Task Queue using a linked list:
 
 - Defined the `Task` structure to store task information (ID, type, product, and quantity).
-- Defined the `TaskNode` structure for the linked-list implementation.
+- Defined the `TaskNode` structure for linked-list implementation.
 - Initialized the queue using `front` and `rear` pointers.
 - Implemented `isEmpty()` to check whether the queue is empty.
-- Implemented `enqueue()` to add new tasks to the rear of the queue.
-- Implemented `dequeue()` to remove tasks from the front of the queue while maintaining FIFO order.
+- Implemented `enqueue()` to add tasks to the rear of the queue.
+- Implemented `dequeue()` to remove tasks from the front while maintaining FIFO order.
 - Implemented `displayPending()` to display all pending tasks.
 
+### Member 2: Firas Ashraf
+
+**Status: Completed**
+
+Implemented task creation and input validation:
+
+- Implemented `addTask()` to create new warehouse tasks.
+- Added task type validation to accept only `PICK` or `RESTOCK`.
+- Added product validation to accept only `A`, `B`, or `C`.
+- Added quantity validation to ensure quantities are greater than zero.
+- Implemented `isDuplicateID()` to prevent duplicate IDs among pending tasks.
+- Integrated valid tasks with Member 1's `enqueue()` function.
