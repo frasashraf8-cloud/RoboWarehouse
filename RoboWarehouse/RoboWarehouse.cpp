@@ -92,6 +92,68 @@ void displayPending() {
     cout << "=========================\n";
 }
 
+bool isDuplicateID(int id) {
+
+    TaskNode* current = front;
+
+    while (current != NULL) {
+
+        if (current->data.id == id) {
+            return true;
+        }
+
+        current = current->next;
+    }
+
+    return false;
+}
+
+
+void addTask() {
+
+    Task newTask;
+
+    cout << "\n===== Add New Task =====\n";
+
+    cout << "Enter Task ID: ";
+    cin >> newTask.id;
+
+    if (isDuplicateID(newTask.id)) {
+        cout << "Error: Task ID already exists\n";
+        return;
+    }
+
+    cout << "Enter Task Type (PICK/RESTOCK): ";
+    cin >> newTask.type;
+
+    if (newTask.type != "PICK" && newTask.type != "RESTOCK") {
+        cout << "Invalid task type\n";
+        return;
+    }
+
+    cout << "Enter Product (A/B/C): ";
+    cin >> newTask.product;
+
+    if (newTask.product != 'A' &&
+        newTask.product != 'B' &&
+        newTask.product != 'C') {
+
+        cout << "Invalid product\n";
+        return;
+    }
+
+    cout << "Enter Quantity: ";
+    cin >> newTask.quantity;
+
+    if (newTask.quantity <= 0) {
+        cout << "Quantity must be greater than zero\n";
+        return;
+    }
+
+    enqueue(newTask);
+}
+
+
 int main() {
 
     return 0;
