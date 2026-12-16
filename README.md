@@ -30,3 +30,17 @@ Implemented task creation and input validation:
 - Added quantity validation to ensure quantities are greater than zero.
 - Implemented `isDuplicateID()` to prevent duplicate IDs among pending tasks.
 - Integrated valid tasks with Member 1's `enqueue()` function.
+
+### Member 3
+
+**Status: Completed**
+
+Implemented inventory management and task execution:
+
+- Initialized the inventory array with starting quantities for products A, B, and C.
+- Implemented `showInventory()` to display current stock levels.
+- Implemented `executeNext()` to process the next task in FIFO order.
+- Implemented PICK operations with inventory availability checks.
+- Implemented RESTOCK operations to increase inventory.
+- Handled failed PICK tasks when stock is insufficient, without changing inventory.
+- Tested successful PICK, successful RESTOCK, and insufficient-stock scenarios.
