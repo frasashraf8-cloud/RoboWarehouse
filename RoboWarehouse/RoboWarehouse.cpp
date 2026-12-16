@@ -83,13 +83,49 @@ void displayPending() {
 
     while (current != NULL) {
 
-        cout << current->data.id << "\t" << current->data.type << "\t" << current->data.product << "\t"<< current->data.quantity << endl;
+        cout << current->data.id << "\t" << current->data.type << "\t" << current->data.product << "\t" << current->data.quantity << endl;
 
         current = current->next;
     }
 
     cout << "=========================\n";
 }
+
+
+void searchTask() {
+
+    if (isEmpty()) {
+        cout << "\nNo pending tasks to search\n";
+        return;
+    }
+
+    int searchID;
+
+    cout << "\n===== Search Pending Task =====\n";
+    cout << "Enter Task ID: ";
+    cin >> searchID;
+
+    TaskNode* current = front;
+
+    while (current != NULL) {
+
+        if (current->data.id == searchID) {
+
+            cout << "\nTask found\n";
+            cout << "Task ID: " << current->data.id << endl;
+            cout << "Task Type: " << current->data.type << endl;
+            cout << "Product: " << current->data.product << endl;
+            cout << "Quantity: " << current->data.quantity << endl;
+
+            return;
+        }
+
+        current = current->next;
+    }
+
+    cout << "\nTask not found in pending queue\n";
+}
+
 
 void showInventory() {
 
@@ -210,7 +246,47 @@ void addTask() {
 }
 
 
-int main() {
+void runWarehouseMenu() {
+    int choice;
+    do {
+        cout << "\n===== Warehouse Management System =====\n";
+        cout << "1. Add Task\n";
+        cout << "2. Show Pending Tasks\n";
+        cout << "3. Show Inventory\n";
+        cout << "4. Execute Next Task\n";
+        cout << "5. Search Pending Task\n";
+        cout << "0. Exit\n";
 
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            addTask();
+            break;
+        case 2:
+            displayPending();
+            break;
+        case 3:
+            showInventory();
+            break;
+        case 4:
+            executeNext();
+            break;
+        case 5:
+            searchTask();
+            break;
+        case 0:
+            cout << "Exiting...\n";
+            break;
+        default:
+            cout << "Invalid choice\n";
+        }
+    } while (choice != 0);
+}
+
+
+int main() {
+    runWarehouseMenu();
     return 0;
 }
