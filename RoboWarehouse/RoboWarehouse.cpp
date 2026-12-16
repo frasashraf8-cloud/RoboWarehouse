@@ -14,8 +14,10 @@ struct TaskNode {
     TaskNode* next;
 };
 
+
 TaskNode* front = NULL;
 TaskNode* rear = NULL;
+int inventory[3] = { 10, 20, 15 };
 
 
 bool isEmpty() {
@@ -39,14 +41,14 @@ void enqueue(Task newTask) {
         rear = newNode;
     }
 
-    cout << "Task added successfully!\n";
+    cout << "Task added successfully\n";
 }
 
 
 bool dequeue(Task& removedTask) {
 
     if (isEmpty()) {
-        cout << "Queue is empty!\n";
+        cout << "Queue is empty\n";
         return false;
     }
 
@@ -69,7 +71,7 @@ bool dequeue(Task& removedTask) {
 void displayPending() {
 
     if (isEmpty()) {
-        cout << "No pending tasks.\n";
+        cout << "No pending tasks\n";
         return;
     }
 
@@ -81,16 +83,72 @@ void displayPending() {
 
     while (current != NULL) {
 
-        cout << current->data.id << "\t"
-             << current->data.type << "\t"
-             << current->data.product << "\t"
-             << current->data.quantity << endl;
+        cout << current->data.id << "\t" << current->data.type << "\t" << current->data.product << "\t"<< current->data.quantity << endl;
 
         current = current->next;
     }
 
     cout << "=========================\n";
 }
+
+void showInventory() {
+
+    cout << "\n===== Warehouse Inventory =====\n";
+
+    cout << "Product A: " << inventory[0] << endl;
+    cout << "Product B: " << inventory[1] << endl;
+    cout << "Product C: " << inventory[2] << endl;
+
+    cout << "===============================\n";
+}
+
+
+void executeNext() {
+
+    if (isEmpty()) {
+        cout << "\nNo pending tasks to execute\n";
+        return;
+    }
+
+    Task currentTask;
+
+    dequeue(currentTask);
+
+    int index = currentTask.product - 'A';
+
+    cout << "\n===== Executing Task =====\n";
+    cout << "Task ID: " << currentTask.id << endl;
+
+    if (currentTask.type == "PICK") {
+
+        if (inventory[index] >= currentTask.quantity) {
+
+            inventory[index] -= currentTask.quantity;
+
+            cout << "Task executed\n";
+            cout << "Picked " << currentTask.quantity << " of product " << currentTask.product << "\n";
+
+        }
+        else {
+
+            cout << "Task FAILED: Insufficient stock\n";
+            cout << "Available: " << inventory[index] << endl;
+            cout << "Requested: " << currentTask.quantity << endl;
+
+        }
+    }
+
+    else if (currentTask.type == "RESTOCK") {
+
+        inventory[index] += currentTask.quantity;
+
+        cout << "Task executed successfully\n";
+        cout << "Restocked " << currentTask.quantity << " of product " << currentTask.product << "\n";
+    }
+
+    cout << "==========================\n";
+}
+
 
 bool isDuplicateID(int id) {
 
@@ -134,9 +192,7 @@ void addTask() {
     cout << "Enter Product (A/B/C): ";
     cin >> newTask.product;
 
-    if (newTask.product != 'A' &&
-        newTask.product != 'B' &&
-        newTask.product != 'C') {
+    if (newTask.product != 'A' && newTask.product != 'B' && newTask.product != 'C') {
 
         cout << "Invalid product\n";
         return;
