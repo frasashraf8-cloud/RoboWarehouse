@@ -14,6 +14,13 @@ struct TaskNode {
     TaskNode* next;
 };
 
+struct Result {
+    int taskID;
+    string status;
+};
+
+Result results[5];
+int resultCount = 0;
 
 TaskNode* front = NULL;
 TaskNode* rear = NULL;
@@ -24,6 +31,36 @@ bool isEmpty() {
     return front == NULL;
 }
 
+void recordResult(int id, string status) {
+
+    if (resultCount == 5) {
+
+        for (int i = 0; i < 4; i++) {
+            results[i] = results[i + 1];
+        }
+
+        resultCount = 4;
+    }
+
+    results[resultCount].taskID = id;
+    results[resultCount].status = status;
+
+    resultCount++;
+}
+
+void showRecent() {
+
+    cout << "\n===== Recent Execution Results =====\n";
+
+    for (int i = 0; i < resultCount; i++) {
+
+        cout << "Task ID: " << results[i].taskID
+            << " | Status: " << results[i].status
+            << endl;
+    }
+
+    cout << "====================================\n";
+}
 
 void enqueue(Task newTask) {
 
@@ -152,6 +189,8 @@ void executeNext() {
 
     int index = currentTask.product - 'A';
 
+    string status = "FAILED";
+
     cout << "\n===== Executing Task =====\n";
     cout << "Task ID: " << currentTask.id << endl;
 
@@ -160,6 +199,7 @@ void executeNext() {
         if (inventory[index] >= currentTask.quantity) {
 
             inventory[index] -= currentTask.quantity;
+            status = "SUCCESS";
 
             cout << "Task executed\n";
             cout << "Picked " << currentTask.quantity << " of product " << currentTask.product << "\n";
@@ -178,9 +218,13 @@ void executeNext() {
 
         inventory[index] += currentTask.quantity;
 
+        status = "SUCCESS";
+
         cout << "Task executed successfully\n";
         cout << "Restocked " << currentTask.quantity << " of product " << currentTask.product << "\n";
     }
+    recordResult(currentTask.id, status);
+    cout << "Execution Status: " << status << endl;
 
     cout << "==========================\n";
 }
@@ -255,6 +299,7 @@ void runWarehouseMenu() {
         cout << "3. Show Inventory\n";
         cout << "4. Execute Next Task\n";
         cout << "5. Search Pending Task\n";
+        cout << "6. Show Recent Execution Results\n";
         cout << "0. Exit\n";
 
         cout << "Enter choice: ";
@@ -275,6 +320,9 @@ void runWarehouseMenu() {
             break;
         case 5:
             searchTask();
+            break;
+        case 6:
+            showRecent();
             break;
         case 0:
             cout << "Exiting...\n";
