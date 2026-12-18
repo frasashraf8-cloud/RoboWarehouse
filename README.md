@@ -31,7 +31,7 @@ Implemented task creation and input validation:
 - Implemented `isDuplicateID()` to prevent duplicate IDs among pending tasks.
 - Integrated valid tasks with Member 1's `enqueue()` function.
 
-### Member 3: Youssef Walid
+### Member 3
 
 **Status: Completed**
 
@@ -45,11 +45,18 @@ Implemented inventory management and task execution:
 - Handled failed PICK tasks when stock is insufficient, without changing inventory.
 - Tested successful PICK, successful RESTOCK, and insufficient-stock scenarios.
 
-### Member 4
+### Member 4: Abdelrahman Mohamed
 
-**Status: Pending**
+**Status: Completed**
 
-Responsible for implementing the task execution history.
+Implemented the task execution history system:
+
+- Defined the `Result` structure to store task IDs and execution statuses.
+- Created a fixed-size array to store the five most recent execution results.
+- Implemented `recordResult()` to save task execution results.
+- Added functionality to remove the oldest result when the history reaches five records.
+- Implemented `showRecent()` to display recent execution results.
+- Integrated execution history with `executeNext()` to record both successful and failed tasks.
 
 ### Member 5: Ahmed Ali
 
@@ -61,7 +68,7 @@ Implemented task searching and the main program menu:
 - Displayed the task details when a matching ID is found.
 - Displayed a message when the requested task ID does not exist in the pending queue.
 - Implemented `runWarehouseMenu()` to provide the main interactive menu.
-- Added menu options for adding tasks, displaying pending tasks, showing inventory, executing tasks, searching for tasks, and exiting the program.
+- Added menu options for adding tasks, displaying pending tasks, showing inventory, executing tasks, searching for tasks, displaying recent execution results, and exiting the program.
 - Integrated the menu with the other team members' functions.
 
 ### Member 6
