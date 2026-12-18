@@ -31,7 +31,7 @@ Implemented task creation and input validation:
 - Implemented `isDuplicateID()` to prevent duplicate IDs among pending tasks.
 - Integrated valid tasks with Member 1's `enqueue()` function.
 
-### Member 3
+### Member 3: Youssef Walid
 
 **Status: Completed**
 
