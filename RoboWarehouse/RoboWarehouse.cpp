@@ -26,7 +26,6 @@ TaskNode* front = NULL;
 TaskNode* rear = NULL;
 int inventory[3] = { 10, 20, 15 };
 
-// NEW UNDO FEATURE
 bool canUndo = false;
 int undoProductIndex = -1;
 int undoPreviousStock = 0;
@@ -194,11 +193,8 @@ void executeNext() {
 
     string status = "FAILED";
 
-    // NEW UNDO FEATURE
-    // Save inventory before executing the task
     int previousStock = inventory[index];
 
-    // A new execution replaces the previous undo opportunity
     canUndo = false;
 
     cout << "\n===== Executing Task =====\n";
@@ -234,8 +230,6 @@ void executeNext() {
             << " of product " << currentTask.product << "\n";
     }
 
-    // NEW UNDO FEATURE
-    // Save the last successful operation
     if (status == "SUCCESS") {
 
         canUndo = true;
@@ -251,7 +245,6 @@ void executeNext() {
     cout << "==========================\n";
 }
 
-// NEW UNDO FEATURE
 void undoLastOperation() {
 
     if (!canUndo) {
