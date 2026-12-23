@@ -26,6 +26,11 @@ TaskNode* front = NULL;
 TaskNode* rear = NULL;
 int inventory[3] = { 10, 20, 15 };
 
+// NEW UNDO FEATURE
+bool canUndo = false;
+int undoProductIndex = -1;
+int undoPreviousStock = 0;
+int undoTaskID = -1;
 
 bool isEmpty() {
     return front == NULL;
@@ -81,7 +86,6 @@ void enqueue(Task newTask) {
     cout << "Task added successfully\n";
 }
 
-
 bool dequeue(Task& removedTask) {
 
     if (isEmpty()) {
@@ -104,7 +108,6 @@ bool dequeue(Task& removedTask) {
     return true;
 }
 
-
 void displayPending() {
 
     if (isEmpty()) {
@@ -120,14 +123,16 @@ void displayPending() {
 
     while (current != NULL) {
 
-        cout << current->data.id << "\t" << current->data.type << "\t" << current->data.product << "\t" << current->data.quantity << endl;
+        cout << current->data.id << "\t"
+            << current->data.type << "\t"
+            << current->data.product << "\t"
+            << current->data.quantity << endl;
 
         current = current->next;
     }
 
     cout << "=========================\n";
 }
-
 
 void searchTask() {
 
@@ -163,7 +168,6 @@ void searchTask() {
     cout << "\nTask not found in pending queue\n";
 }
 
-
 void showInventory() {
 
     cout << "\n===== Warehouse Inventory =====\n";
@@ -174,7 +178,6 @@ void showInventory() {
 
     cout << "===============================\n";
 }
-
 
 void executeNext() {
 
@@ -191,6 +194,13 @@ void executeNext() {
 
     string status = "FAILED";
 
+    // NEW UNDO FEATURE
+    // Save inventory before executing the task
+    int previousStock = inventory[index];
+
+    // A new execution replaces the previous undo opportunity
+    canUndo = false;
+
     cout << "\n===== Executing Task =====\n";
     cout << "Task ID: " << currentTask.id << endl;
 
@@ -202,15 +212,14 @@ void executeNext() {
             status = "SUCCESS";
 
             cout << "Task executed\n";
-            cout << "Picked " << currentTask.quantity << " of product " << currentTask.product << "\n";
-
+            cout << "Picked " << currentTask.quantity
+                << " of product " << currentTask.product << "\n";
         }
         else {
 
             cout << "Task FAILED: Insufficient stock\n";
             cout << "Available: " << inventory[index] << endl;
             cout << "Requested: " << currentTask.quantity << endl;
-
         }
     }
 
@@ -221,14 +230,46 @@ void executeNext() {
         status = "SUCCESS";
 
         cout << "Task executed successfully\n";
-        cout << "Restocked " << currentTask.quantity << " of product " << currentTask.product << "\n";
+        cout << "Restocked " << currentTask.quantity
+            << " of product " << currentTask.product << "\n";
     }
+
+    // NEW UNDO FEATURE
+    // Save the last successful operation
+    if (status == "SUCCESS") {
+
+        canUndo = true;
+        undoProductIndex = index;
+        undoPreviousStock = previousStock;
+        undoTaskID = currentTask.id;
+    }
+
     recordResult(currentTask.id, status);
+
     cout << "Execution Status: " << status << endl;
 
     cout << "==========================\n";
 }
 
+// NEW UNDO FEATURE
+void undoLastOperation() {
+
+    if (!canUndo) {
+
+        cout << "\nNo successful operation available to undo\n";
+        return;
+    }
+
+    inventory[undoProductIndex] = undoPreviousStock;
+
+    cout << "\n===== Undo Operation =====\n";
+    cout << "Task ID: " << undoTaskID << endl;
+    cout << "Operation undone successfully\n";
+    cout << "Inventory restored to previous state\n";
+    cout << "==========================\n";
+
+    canUndo = false;
+}
 
 bool isDuplicateID(int id) {
 
@@ -245,7 +286,6 @@ bool isDuplicateID(int id) {
 
     return false;
 }
-
 
 void addTask() {
 
@@ -272,7 +312,9 @@ void addTask() {
     cout << "Enter Product (A/B/C): ";
     cin >> newTask.product;
 
-    if (newTask.product != 'A' && newTask.product != 'B' && newTask.product != 'C') {
+    if (newTask.product != 'A' &&
+        newTask.product != 'B' &&
+        newTask.product != 'C') {
 
         cout << "Invalid product\n";
         return;
@@ -289,10 +331,12 @@ void addTask() {
     enqueue(newTask);
 }
 
-
 void runWarehouseMenu() {
+
     int choice;
+
     do {
+
         cout << "\n===== Warehouse Management System =====\n";
         cout << "1. Add Task\n";
         cout << "2. Show Pending Tasks\n";
@@ -300,41 +344,56 @@ void runWarehouseMenu() {
         cout << "4. Execute Next Task\n";
         cout << "5. Search Pending Task\n";
         cout << "6. Show Recent Execution Results\n";
+        cout << "7. Undo Last Operation\n";
         cout << "0. Exit\n";
 
         cout << "Enter choice: ";
         cin >> choice;
 
         switch (choice) {
+
         case 1:
             addTask();
             break;
+
         case 2:
             displayPending();
             break;
+
         case 3:
             showInventory();
             break;
+
         case 4:
             executeNext();
             break;
+
         case 5:
             searchTask();
             break;
+
         case 6:
             showRecent();
             break;
+
+        case 7:
+            undoLastOperation();
+            break;
+
         case 0:
             cout << "Exiting...\n";
             break;
+
         default:
             cout << "Invalid choice\n";
         }
+
     } while (choice != 0);
 }
 
-
 int main() {
+
     runWarehouseMenu();
+
     return 0;
 }
