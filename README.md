@@ -13,7 +13,7 @@ RoboWarehouse is a C++ console application that simulates a warehouse robot resp
 | 3 | Youssef Walid | Implemented inventory management and task execution. |
 | 4 | Abdelrahman Mohamed | Implemented execution result recording and the five-entry history array. |
 | 5 | Ahmed Ali | Implemented pending-task searching and the main menu. |
-| 6 | Mostafa Ahmed | Implemented the Undo Last Operation feature, final integration, testing, memory management, documentation, screenshots, and final submission preparation. |
+| 6 | Mostafa Ahmed | Implemented the Undo Last Operation feature. |
 
 *Student IDs: Add each member's ID before submission.*
 
