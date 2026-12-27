@@ -15,8 +15,6 @@ RoboWarehouse is a C++ console application that simulates a warehouse robot resp
 | 5 | Ahmed Ali | Implemented pending-task searching and the main menu. |
 | 6 | Mostafa Ahmed | Implemented the Undo Last Operation feature. |
 
-*Student IDs: Add each member's ID before submission.*
-
 ## 2. Data Structures Used
 
 The project uses three main data structures:
